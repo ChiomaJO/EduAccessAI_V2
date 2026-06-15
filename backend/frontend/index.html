@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduAccess AI V2</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>EduAccess AI V2</h1>
+
+        <p class="subtitle">
+            Inclusive AI Learning Assistant
+        </p>
+
+        <input
+            type="text"
+            id="question"
+            placeholder="Ask a question or enter a topic..."
+        >
+
+        <div class="button-group">
+
+            <button onclick="askAI()">
+                🧠 Ask AI
+            </button>
+
+            <button onclick="simpleMode()">
+                👶 Simple Mode
+            </button>
+
+            <button onclick="accessibilityMode()">
+                ♿ Accessibility Mode
+            </button>
+
+            <button onclick="generateQuiz()">
+                📝 Generate Quiz
+            </button>
+
+            <button onclick="speakText()">
+    🔊 Read Aloud
+</button>
+
+<button onclick="stopSpeech()">
+    ⏹ Stop Reading
+</button>
+
+        </div>
+
+        <h3>Response</h3>
+
+        <div id="answer">
+
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
