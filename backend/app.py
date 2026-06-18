@@ -1,19 +1,25 @@
 import os
+from pathlib import Path
 from dotenv import load_dotenv
 from flask import Flask, request, jsonify
 from flask_cors import CORS
 import google.generativeai as genai
 import json
 
-# Load environment variables
-load_dotenv()
+# Load environment variables from backend/.env specifically
+base_dir = Path(__file__).resolve().parent
+dotenv_path = base_dir / ".env"
+load_dotenv(dotenv_path)
 
 # Flask setup
 app = Flask(__name__)
 CORS(app)
 
 # Gemini setup
-genai.configure(api_key=os.getenv("GEMINI_API_KEY"))
+api_key = os.getenv("GEMINI_API_KEY")
+if not api_key:
+    raise RuntimeError("GEMINI_API_KEY is not set. Check backend/.env and restart the app.")
+genai.configure(api_key=api_key)
 
 MODEL_NAME = "gemini-2.5-flash"
 
